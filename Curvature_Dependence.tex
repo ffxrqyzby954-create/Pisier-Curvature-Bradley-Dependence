@@ -1,0 +1,422 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\om}{\omega}
+\newcommand{\De}{\Delta}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\br}{\mathcal R}
+\hypersetup{pdftitle={Prescribing the modulus of uniform curvature and the rate of covariance decay},pdfauthor={Zhouding Liu}}
+\title[Curvature and covariance]{Prescribing the modulus of uniform curvature and the rate of covariance decay}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 46B20, 60E15. Secondary 46B07, 46M35, 05C50}
+\keywords{Uniform curvature, Pisier's problem, Banach-valued covariance, measures of dependence,
+Bradley's dichotomy, maximal correlation, large girth, Ramanujan graphs}
+\begin{document}
+\begin{abstract}
+For every nondecreasing function $\om$ on $(0,1]$ with
+$\om(1)=1$ and $\om(s)/s$ nonincreasing we construct a fully
+curved Banach space whose regular-operator modulus is comparable
+to $\om$. The largest normalized covariance of bounded vectors
+and functionals at strong mixing coefficient at most $s$ has
+the same order, even if maximal correlation is bounded by $s$.
+With logarithmic decay this gives a negative answer to Pisier's
+Problem~2.3. With constant $\om$ the space is fully curved but
+fails uniform curvature and its covariance coefficient is
+equivalent to neither strong mixing nor absolute regularity.
+The norm uses sums over neighborhoods of a bipartite graph.
+On small sets of rows a forest permits disjoint summation with
+at most one term omitted per row.
+\end{abstract}
+\maketitle
+
+\section{Two moduli}
+
+For a Banach space $X$ and a scalar matrix $T=(t_{ij})$, let
+$T_X$ act on $\ell_2(X)$ by the same matrix and put
+$|T|=(|t_{ij}|)$. We use finite matrices throughout and write
+$\|T\|$ for the scalar $\ell_2$ operator norm. Pisier's modulus
+\cite[(2.2)]{P} is
+\begin{equation}\label{eq:mod}
+ \De_X(s)=\sup_{\||T|\|\le1,\ \|T\|\le s}\|T_X\|,
+                 \qquad 0<s\le1 .
+\end{equation}
+Zero padding permits rectangular matrices. The space is
+\emph{uniformly curved} if $\De_X(s)\to0$ as $s\downarrow0$
+and \emph{fully curved} if $\De_X(s)<1$ for every $s<1$.
+Pisier \cite[Problem~2.3]{P} asked whether uniform curvature
+forces $\De_X(s)=O(s^\theta)$ for some $\theta>0$.
+Fantato and Ferenczi \cite[after Corollary~5.10]{FF} recall
+the question in connection with embeddings of unit spheres.
+
+Let $\F,\G$ be two $\sigma$-fields on a probability space.
+Denote their strong mixing coefficient by
+\[
+ \alpha=\sup_{F\in\F,H\in\G}|\PP(F\cap H)-\PP(F)\PP(H)|
+\]
+and their maximal correlation by $\rho$, the supremum of the
+absolute covariance of real unit $L^2$ functions on the two
+fields. Thus $4\alpha\le\rho$. For a real space $X$ put
+\begin{equation}\label{eq:cov}
+ R_X(\F,\G)=\sup_{f,g}
+       \abs{\E\langle f,g\rangle-\langle\E f,\E g\rangle},
+\end{equation}
+over simple $\F$-measurable $f$ and $\G$-measurable $g$ in
+the unit balls of $X$ and $X^*$, respectively. Set
+\[
+ \br_X^\alpha(s)=\sup_{\alpha\le s}R_X(\F,\G),
+       \qquad \br_X^\rho(s)=\sup_{\rho\le s}R_X(\F,\G),
+\]
+allowing arbitrary pairs and probability spaces. Bradley
+\cite[Remark~1.12]{B01}, \cite[Question~1]{B05} asked if for
+every nonzero $X$ the coefficient $R_X$ is equivalent to
+$\alpha$ or to the absolute regularity coefficient $\beta$.
+Here equivalence means that along every sequence of pairs
+either coefficient tends to zero exactly when the other does.
+
+\begin{theorem}\label{thm}
+Let $\om:(0,1]\to(0,1]$ be nondecreasing with $\om(1)=1$
+and $\om(s)/s$ nonincreasing. There is a separable fully curved
+real Banach space $X$ such that, with absolute comparison constants,
+\begin{equation}\label{eq:profile}
+ \De_X(s)\asymp\br_X^\rho(s)\asymp\br_X^\alpha(s)
+                         \asymp\om(s) \qquad (0<s\le1).
+\end{equation}
+The same construction over the complex field gives the assertions
+on full curvature and $\De_X$.
+\end{theorem}
+
+In particular $\om(s)=1/\log(e/s)$ gives a uniformly curved
+space with no power bound, answering Pisier's question. More
+generally every possible order of $\De_X$ occurs in
+\eqref{eq:profile}. Indeed $\De_X(1)=1$ for nonzero $X$, and
+scaling a test matrix gives the required monotonicity of the
+quotient. The choice $\om=1$ separates full from uniform
+curvature. Section~\ref{sec:bradley} treats the corresponding
+dependence question and explains how its qualitative answer
+also follows from recent work of Cheng and Wang \cite{CW}.
+
+\section{A norm from a bipartite graph}
+
+For $d=3^j+1$, $j\ge1$, choose a connected simple bipartite
+$d$-regular Ramanujan graph with parts $\U,\V$ of equal size
+$n\ge2d$ and girth as large as required below. These graphs
+exist by Morgenstern \cite{M}, using the bipartite family for
+odd prime powers \cite[Theorem~4.13(b)]{MR}. In that construction
+one may take a primitive irreducible polynomial of arbitrarily
+large even degree so that the residue of the variable is a
+nonsquare. Let $A$ have rows indexed by $\V$ and columns by $\U$,
+with entries one on edges and zero elsewhere. Write $J$ for
+the matrix all of whose entries are $1/n$. The eigenvalues of
+the full adjacency matrix are the signed singular values of $A$.
+Consequently
+\begin{equation}\label{eq:graph}
+             \|A/d-J\|\le 2\sqrt{d-1}/d .
+\end{equation}
+
+Put
+\[
+       p=2+1/\log d,\qquad \tau=d^{-1/(p-2)},
+\]
+and take girth greater than $2d^2\tau^{-2}$.
+For $S\subseteq\V$ consider matrices $B$ on $S\times\U$
+obtained from $A|_S$ by deleting at most one entry equal to
+one per row, subject to having at most one remaining one per
+column. We use only pairs $(S,B)$ satisfying these rules.
+
+Whenever $|S|\le d^2\tau^{-2}$ such a choice exists. The graph
+on $S$ and its neighbors with all incident edges from $S$ is a
+forest, since a cycle would use at most $|S|$ rows. Root each
+component at a row and assign each column to its parent row.
+Each row loses at most the edge to its own parent. In particular
+a single row can be retained in full.
+
+For $0<t\le1$ and vectors on $\U$ define
+\begin{equation}\label{eq:norm}
+ W(x)=\max_{S,B}\|Bx\|_p,\qquad
+ \|x\|_{E}^2=\|x\|_2^2+t^2 W(x)^2,\qquad E=E(d,t).
+\end{equation}
+Disjointness of the rows gives $\|Bx\|_2\le\sqrt d\,\|x\|_2$
+by Cauchy--Schwarz. Thus $W(x)\le\sqrt d\,\|x\|_2$.
+For each column $u$ we have $W(e_u)=1$. For each row $v$,
+the functional $x\mapsto t(Ax)_v$ has norm at most one on $E$.
+
+\begin{lemma}\label{lem:local}
+For every $x$ there is a vector $\Phi(x)$ on $\V$ with
+\[
+ \|\Phi(x)\|_p\le W(x),\qquad
+ \|Bx-\Phi(x)|_S\|_p\le 3\|x\|_2 \quad\text{for every }(S,B).
+\]
+\end{lemma}
+\begin{proof}
+Take $\Phi(0)=0$. Otherwise let $S_x$ consist of the rows
+$v$ with $(A|x|)_v>\tau\|x\|_2$. Since $\|A\|=d$, there are
+at most $d^2\tau^{-2}$ such rows. Choose a matrix $B_x$ on
+this set by the forest construction and extend $B_x x$ by
+zero to obtain $\Phi(x)$.
+
+On $S\cap S_x$ the difference of the two matrices has at most
+two nonzero entries per row because each omits at most one
+neighbor. It has at most two per column by disjointness. Hence
+its $\ell_2$ operator norm is at most two, which also bounds
+the norm from $\ell_2$ to $\ell_p$. Off $S_x$,
+\[
+ \sum_{v\in S\setminus S_x}|(Bx)_v|^p
+ \le (\tau\|x\|_2)^{p-2}\|Bx\|_2^2
+ \le \tau^{p-2}d\|x\|_2^p=\|x\|_2^p .
+\]
+This proves the two estimates.
+\end{proof}
+
+\section{Matrix bounds and the choice of scales}
+
+\begin{lemma}\label{lem:amplify}
+Uniformly in $d,t$ we have
+\begin{equation}\label{eq:upper}
+ \De_{E(d,t)}(s)\le
+ \min\big\{s\sqrt{1+dt^2},\ s+s^{2/p}+3t\big\}.
+\end{equation}
+For each fixed $s<1$ the supremum over all these spaces is
+strictly below one.
+\end{lemma}
+\begin{proof}
+Take $T$ as in \eqref{eq:mod} and a unit input $(x_i)$ in
+$\ell_2(E)$. Put $y_a=\sum_i t_{ai}x_i$ and
+\[
+       u=\left(\sum_i\|x_i\|_2^2\right)^{1/2},\qquad
+       v=t\left(\sum_i W(x_i)^2\right)^{1/2},
+       \qquad u^2+v^2=1.
+\]
+Write $u',v'$ for the corresponding output quantities.
+The Hilbert part gives $u'\le su$. The triangle inequality for
+$W$ and $\||T|\|\le1$ give $v'\le v$. Also $v'\le t\sqrt d\,u'$,
+which proves the first bound in \eqref{eq:upper}.
+
+Choose a maximizing matrix separately for each $y_a$.
+Lemma~\ref{lem:local}, applied to each input with that matrix,
+gives
+\[
+ W(y_a)\le\left\|\sum_i t_{ai}\Phi(x_i)\right\|_p+
+                         3\sum_i |t_{ai}|\|x_i\|_2 .
+\]
+The same vector $\Phi(x_i)$ works for every output row.
+This permits one application of the matrix bound on
+$\ell_2(\ell_p)$ to the whole family. That bound is $s^{2/p}$,
+by complex interpolation between $\ell_2(\ell_2)$ and
+$\ell_2(\ell_\infty)$, where the bounds are $s$ and one.
+For a real matrix one can use its complex extension on these
+coordinate spaces. Taking the outer norm proves
+\begin{equation}\label{eq:uv}
+                      v'\le s^{2/p}v+3tu .
+\end{equation}
+This gives the second bound in \eqref{eq:upper}.
+
+If output norms approached one at fixed $s<1$ along any sequence
+of these spaces, the estimate
+$(u')^2+(v')^2\le1-(1-s^2)u^2$ would give $u\to0$.
+But $p\le3$ and \eqref{eq:uv} then give
+$\limsup v'\le s^{2/3}<1$, a contradiction.
+\end{proof}
+
+Set $a_d=d^{-1/2}$ and take the Hilbertian sum
+\begin{equation}\label{eq:sum}
+       X=\left(\bigoplus_{d=3^j+1,\ j\ge1}
+                      E(d,\om(a_d))\right)_{\ell_2}.
+\end{equation}
+Its modulus is the supremum of the individual moduli, by
+interchanging the two $\ell_2$ sums and testing on a single
+summand. Hence $X$ is fully curved. If $s\le a_d$, then
+\[
+ s\sqrt{1+d\om(a_d)^2}\le s+s\om(a_d)/a_d\le 2\om(s).
+\]
+If $s\ge a_d$, then
+$s^{2/p}/s\le\exp((p-2)\log d/(2p))\le e^{1/4}$
+and $\om(a_d)\le\om(s)$. Thus $\De_X(s)\le6\om(s)$.
+
+For the lower bound use $T=(A/d-J)/2$.
+The regular norm is at most one by the row and column sums of
+$|T|$, and $\|T\|\le a_d$ by \eqref{eq:graph}. Use the vector
+$e_u$ at column $u$ and evaluate the output at $v$ by the
+unit-ball functional $t A_{v,\cdot}$. Since the row has $d$
+neighbors, this gives
+\begin{equation}\label{eq:lower}
+ \De_X(a_d)\ge \frac{t(1-d/n)}{2\sqrt{1+t^2}}
+                       \ge \frac{\om(a_d)}{4\sqrt2}.
+\end{equation}
+The sequence $a_d$ starts at $1/2$ and adjacent scales have
+ratio at most $\sqrt3$. For any $0<s\le1$ choose the largest
+$a_d\le s$. Then $a_d\ge s/2$ and $\om(a_d)\ge\om(s)/2$.
+This proves the assertion on $\De_X$.
+
+\section{Covariance bounds}\label{sec:bradley}
+
+\begin{lemma}\label{lem:groth}
+For every real Banach space $Y$ and $0<s\le1$,
+\[
+   \br_Y^\alpha(s)\le4\De_Y\big(\min(1,2K_G s)\big),
+\]
+where $K_G$ is the real Grothendieck constant.
+\end{lemma}
+\begin{proof}
+Use the two finite partitions determined by a test pair in
+\eqref{eq:cov}. Write $P_{ij}$ for their joint probabilities,
+$p_i,q_j$ for their positive marginals and $C_{ij}=P_{ij}-p_iq_j$.
+The scalar bilinear norm on two $\ell_\infty$ balls is at most
+$4s$, by testing signs and using the zero row and column sums.
+Grothendieck's factorization theorem \cite{G} gives probability
+vectors $\mu,\nu$ with
+\[
+   \left|\sum C_{ij}b_i c_j\right|\le 4K_Gs
+             \left(\sum\mu_i b_i^2\sum\nu_j c_j^2\right)^{1/2}.
+\]
+Put $p'=(p+\mu)/2$, $q'=(q+\nu)/2$. The matrix
+$T_{ji}=C_{ij}/(4\sqrt{p'_i q'_j})$ has norm at most $2K_Gs$.
+It also has regular norm at most one. Indeed, replacing $C_{ij}$
+by $|C_{ij}|$ gives a bilinear bound with constant two for
+the weights $p,q$, by $|C_{ij}|\le P_{ij}+p_iq_j$ and
+Cauchy--Schwarz. Passing to $p',q'$ costs at most a further
+factor two. Apply $T_Y$ to $(\sqrt{p'_i}f_i)$ and pair with
+$(\sqrt{q'_j}g_j)$. Both have norm at most one and the resulting
+pairing equals one quarter of the covariance.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm}]
+The lemma and monotonicity of $\om(s)/s$ give the upper bound
+for $\br_X^\alpha$. For the lower bound let $(u,v)$ be a uniform
+edge in the chosen graph. Its endpoints are uniform on their
+parts and their maximal correlation is $\|A/d-J\|\le2a_d$.
+Use $f(u)=e_u/\sqrt{1+t^2}$ and $g(v)=tA_{v,\cdot}$, extending
+the functional by zero on the other summands. The covariance
+equals $t(1-d/n)/\sqrt{1+t^2}$. Choosing the largest $a_d\le s/2$
+gives $a_d\ge s/(2\sqrt3)$, so $\br_X^\rho(s)\ge c\om(s)$.
+Finally $\br_X^\rho\le\br_X^\alpha$.
+\end{proof}
+
+\subsection{The dichotomy}
+Recall that $\beta$ is the supremum of $\frac12\sum_{ij}|C_{ij}|$
+over finite partitions from the two fields. In particular
+$4\alpha\le R_X\le 2\beta$ for nonzero $X$, using signs in a
+single norming direction for the first inequality.
+For $\om=1$ the graph examples have $\alpha\to0$ and $R_X$
+bounded below. For clarity, here is a different family that
+separates $R_X$ from $\beta$ for the very same space.
+
+Bradley's condition $\mathcal A(\eta)$ means that $\alpha\to0$
+forces $R_X\to0$ whenever $\PP(F\cap H)\le\eta\PP(F)\PP(H)$
+for every event pair from the two fields. At $\eta=\infty$
+there is no restriction.
+
+\begin{corollary}\label{cor:brad}
+A fully curved real space can satisfy neither equivalence in
+Bradley's question. It can satisfy his condition $\mathcal A(\eta)$
+for every finite $\eta\ge2$ but fail $\mathcal A(\infty)$.
+\end{corollary}
+\begin{proof}
+For any fully curved space put $\gamma=\De_X(1/2)<1$.
+The map from four coordinates to the sixteen sign vectors given
+by $x\mapsto\frac14\sum_i\sigma_i x_i$, with uniform probability
+on both sets, has scalar $L^2$ norm $1/2$ by orthogonality and
+regular norm one. Thus for $m=4^k$ independent fair signs,
+\[
+  \left(\E\left\|m^{-1}\sum_{i=1}^m\sigma_i x_i\right\|^2\right)^{1/2}
+          \le\gamma^k\left(m^{-1}\sum_i\|x_i\|^2\right)^{1/2}.
+\]
+Indeed group the terms into four equal groups, multiply the
+independent signs in each group by a fresh common sign and
+condition first on the original signs. The resulting signs
+are again jointly independent. Iteration proves the bound.
+
+On the product of a uniform pair $(i,b)\in\{1,\ldots,m\}
+\times\{-1,1\}$ and a uniform sign vector $\sigma$ change the
+density to $1+b\sigma_i$. Both marginals are unchanged and
+$\beta=1/2$. For unit-ball tests the covariance is
+\[
+ \E_\sigma\left\langle m^{-1}\sum_i\sigma_i
+             \frac{f(i,1)-f(i,-1)}2,\ g(\sigma)\right\rangle ,
+\]
+of absolute value at most $\gamma^k$. Together with the graphs
+for $\om=1$ this proves the first assertion. The second follows
+from Bradley's restricted dichotomy \cite[Corollary~1.11 and
+Remark~1.12]{B01}. Indeed, a uniform lower bound by a positive
+multiple of $\beta$ has just been excluded, while control by
+$\alpha$ fails without the restriction on the density.
+\end{proof}
+
+\subsection{Relation to earlier work}
+The qualitative failure of the dichotomy can also be deduced
+from the construction of Cheng and Wang \cite{CW}. They map
+bounded-degree expanders to the sphere of a super-reflexive
+space with maximal edge length $\eta_j\to0$ while the average
+pairwise distance stays bounded below. Start the lazy random
+walk at stationarity and run it for $l_j\to\infty$ steps with
+$l_j\eta_j\to0$. Its endpoint maximal correlation tends to zero
+by the uniform spectral gap. At the starting vertex take the
+sphere vector and at the final vertex take a norming functional
+of the centered sphere vector (use zero if it vanishes). The covariance is at least
+the mean distance to the mean minus $l_j\eta_j$, bounded away
+from zero by the triangle inequality. The sign example above
+works in that space too, using nontrivial Rademacher type of
+super-reflexive spaces \cite{P} in place of the four-term bound.
+Theorem~\ref{thm} gives the simultaneous rates and permits the
+given norm to be fully curved throughout.
+
+\begin{thebibliography}{9}
+\bibitem{B01} R.~C. Bradley (2001).
+\href{https://doi.org/10.1216/rmjm/1020171670}{A restricted dichotomy
+of equivalence classes for some measures of dependence}.
+\emph{Rocky Mountain J. Math.} \textbf{31}, 831--872.
+\bibitem{B05} R.~C. Bradley (2005).
+\href{https://doi.org/10.1214/154957805100000104}{Basic properties of
+strong mixing conditions. A survey and some open questions}.
+\emph{Probab. Surv.} \textbf{2}, 107--144.
+\bibitem{CW} Q. Cheng and Z. Wang (2026).
+\href{https://arxiv.org/abs/2612.22918}{A super-reflexive Banach space
+whose unit sphere does not uniformly embed into Hilbert space}.
+arXiv:2612.22918.
+\bibitem{FF} G. Fantato and V. Ferenczi (2026).
+\href{https://arxiv.org/abs/2612.37423}{Bi-H\"older maps between spheres
+of Banach spaces via complex interpolation of families}.
+arXiv:2612.37423.
+\bibitem{M} M. Morgenstern (1994).
+Existence and explicit constructions of $q+1$ regular Ramanujan
+graphs for every prime power $q$. \emph{J. Combin. Theory Ser. B}
+\textbf{62}, 44--62.
+\bibitem{MR} M. Morgenstern (1991).
+\href{https://www.cs.ubc.ca/sites/default/files/tr/1991/TR-91-11.pdf}{Existence
+and explicit constructions of $q+1$ regular Ramanujan graphs for every
+prime power $q$}. University of British Columbia, TR-91-11.
+\bibitem{P} G. Pisier (2010).
+\href{https://arxiv.org/abs/0802.0476}{Complex interpolation between
+Hilbert, Banach and operator spaces}. \emph{Mem. Amer. Math. Soc.}
+\textbf{208}, no.~978.
+\bibitem{G} G. Pisier (2012).
+\href{https://arxiv.org/abs/1101.4195}{Grothendieck's theorem,
+past and present}. \emph{Bull. Amer. Math. Soc.}
+\textbf{49}, 237--323.
+\end{thebibliography}
+\end{document}
