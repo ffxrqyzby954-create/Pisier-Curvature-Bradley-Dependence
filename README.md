@@ -4,7 +4,7 @@
 
 [Paper](Curvature_Dependence.pdf) · [LaTeX source](Curvature_Dependence.tex) · [Finite checks](check_curvature.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## Pisier’s Problem 2.3
 
